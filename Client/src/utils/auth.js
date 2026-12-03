@@ -37,7 +37,7 @@ export const getUserRole = () => {
 };
 
 export const isAdmin = () => {
-    return getUserRole() === 'admin';
+    return (getUserRole() || '').toUpperCase() === 'ADMIN';
 };
 
 export const getAuthToken = () => {

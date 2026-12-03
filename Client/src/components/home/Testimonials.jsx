@@ -118,7 +118,7 @@ const Testimonials = () => {
                         <motion.h2
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
-                            className="text-4xl font-black text-gray-900 tracking-tight"
+                            className="text-2xl sm:text-4xl font-black text-gray-900 tracking-tight"
                         >
                             Hear from our <span className="text-primary-600">Happy Residents</span>
                         </motion.h2>
@@ -156,7 +156,7 @@ const Testimonials = () => {
                                     }}
                                     className="flex-shrink-0"
                                 >
-                                    <div className="bg-white p-8 rounded-[2.5rem] shadow-xl shadow-gray-100/50 border border-gray-100 flex flex-col h-full hover:border-primary-200 transition-all group">
+                                    <div className="bg-white p-4 sm:p-8 rounded-3xl sm:rounded-[2.5rem] shadow-xl shadow-gray-100/50 border border-gray-100 flex flex-col h-full hover:border-primary-200 transition-all group">
                                         <div className="mb-6 relative w-fit">
                                             <div className="absolute -top-3 -right-3 w-7 h-7 bg-primary-600 rounded-full flex items-center justify-center text-white shadow-lg">
                                                 <Quote size={12} />

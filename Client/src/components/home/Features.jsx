@@ -56,7 +56,7 @@ const SocietyFeatures = () => {
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        className="text-5xl font-black text-gray-900 tracking-tight mb-6"
+                        className="text-3xl sm:text-5xl font-black text-gray-900 tracking-tight mb-6"
                     >
                         Designed for <span className="text-primary-600">Better Living</span>
                     </motion.h2>
@@ -77,7 +77,7 @@ const SocietyFeatures = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ delay: index * 0.1 }}
                             whileHover={{ y: -10 }}
-                            className="bg-white p-10 rounded-[3rem] shadow-sm hover:shadow-2xl hover:shadow-primary-100/30 transition-all border border-gray-100 relative overflow-hidden flex flex-col h-full"
+                            className="bg-white p-5 sm:p-10 rounded-3xl sm:rounded-[3rem] shadow-sm hover:shadow-2xl hover:shadow-primary-100/30 transition-all border border-gray-100 relative overflow-hidden flex flex-col h-full"
                         >
                             {/* Colorful Top Line */}
                             <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary-400 via-primary-600 to-primary-400" />

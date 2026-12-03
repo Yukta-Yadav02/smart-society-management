@@ -224,7 +224,7 @@ const ManageRequests = () => {
             </div>
 
             {/* Search Bar matching your theme */}
-            <div className="mb-8 bg-white p-2 rounded-[2rem] border border-slate-100 shadow-sm">
+            <div className="mb-8 bg-white p-2 rounded-2xl sm:rounded-[2rem] border border-slate-100 shadow-sm">
                 <SearchInput
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -235,8 +235,8 @@ const ManageRequests = () => {
 
             <div className="grid grid-cols-1 gap-6">
                 {filteredRequests.map((req) => (
-                    <div key={req._id || req.id} className="bg-white rounded-[2.5rem] border border-slate-100 shadow-sm p-2 hover:shadow-2xl hover:translate-y-[-2px] transition-all duration-300 group overflow-hidden">
-                        <div className="p-8 flex flex-col lg:flex-row gap-8 bg-slate-50/50 rounded-[2rem]">
+                    <div key={req._id || req.id} className="bg-white rounded-3xl sm:rounded-[2.5rem] border border-slate-100 shadow-sm p-2 hover:shadow-2xl hover:translate-y-[-2px] transition-all duration-300 group overflow-hidden">
+                        <div className="p-4 sm:p-8 flex flex-col lg:flex-row gap-8 bg-slate-50/50 rounded-2xl sm:rounded-[2rem]">
                             {/* Profile/Info Section */}
                             <div className="flex-1">
                                 <div className="flex items-center gap-6 mb-6">
@@ -373,7 +373,7 @@ const ManageRequests = () => {
                     </div>
                 ))}
                 {filteredRequests.length === 0 && (
-                    <div className="bg-white rounded-[3rem] border border-dashed border-slate-200 p-20 text-center text-slate-400">
+                    <div className="bg-white rounded-3xl sm:rounded-[3rem] border border-dashed border-slate-200 p-20 text-center text-slate-400">
                         <ClipboardList className="w-16 h-16 mx-auto mb-6 opacity-10" />
                         <p className="font-extrabold text-lg uppercase tracking-widest">No {filter !== 'All' ? filter : ''} requests found.</p>
                     </div>
@@ -381,8 +381,8 @@ const ManageRequests = () => {
             </div>
             {showRejectionModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-md animate-in fade-in duration-300">
-                    <div className="bg-white rounded-[3rem] shadow-2xl w-full max-w-sm overflow-hidden border border-white/20 scale-in-center">
-                        <div className="p-10 border-b border-slate-100 text-center relative">
+                    <div className="bg-white rounded-3xl sm:rounded-[3rem] shadow-2xl w-full max-w-sm overflow-hidden border border-white/20 scale-in-center">
+                        <div className="p-5 sm:p-10 border-b border-slate-100 text-center relative">
                             <button
                                 onClick={() => setShowRejectionModal(false)}
                                 className="absolute right-6 top-6 text-slate-300 hover:text-slate-600 transition-colors"
@@ -395,7 +395,7 @@ const ManageRequests = () => {
                             <h2 className="text-3xl font-black text-slate-800 tracking-tighter uppercase">Reject Request</h2>
                             <p className="text-slate-500 text-xs mt-2 font-medium">Explain why <b>{selectedRequest?.user?.name || selectedRequest?.name}</b> is not eligible.</p>
                         </div>
-                        <div className="p-10 space-y-6">
+                        <div className="p-5 sm:p-10 space-y-6">
                             <div className="space-y-3">
                                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Rejection Reason</label>
                                 <textarea

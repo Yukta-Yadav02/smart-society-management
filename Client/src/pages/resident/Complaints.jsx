@@ -168,13 +168,13 @@ const Complaints = () => {
       {/* List */}
       <div className="space-y-6">
         {filteredComplaints.length === 0 ? (
-          <div className="py-20 bg-white border border-dashed border-slate-200 rounded-[3rem] text-center flex flex-col items-center">
+          <div className="py-20 bg-white border border-dashed border-slate-200 rounded-3xl sm:rounded-[3rem] text-center flex flex-col items-center">
             <AlertTriangle size={64} className="text-slate-100 mb-6" />
             <p className="text-slate-400 font-black uppercase tracking-widest text-[10px]">No complaint records found.</p>
           </div>
         ) : (
           filteredComplaints.map((c) => (
-            <Card key={c._id || c.id} className="p-8 group overflow-hidden relative">
+            <Card key={c._id || c.id} className="p-4 sm:p-8 group overflow-hidden relative">
               <div className="flex flex-col lg:flex-row justify-between gap-8">
                 <div className="flex-1 space-y-4">
                   <div className="flex items-center gap-3">

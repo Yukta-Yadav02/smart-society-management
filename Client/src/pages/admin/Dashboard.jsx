@@ -189,8 +189,8 @@ const Dashboard = () => {
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-10">
                 {/* Recent Requests */}
-                <Card className="lg:col-span-2 p-8 relative transition-all hover:shadow-indigo-100/50">
-                    <div className="flex items-center justify-between mb-8">
+                <Card className="lg:col-span-2 p-4 sm:p-8 relative transition-all hover:shadow-indigo-100/50">
+                    <div className="flex items-center justify-between flex-wrap gap-3 mb-8">
                         <h2 className="text-xl font-black text-slate-800 flex items-center gap-2 uppercase tracking-tight">
                             Recent Requests
                             {stats.pendingComplaints > 0 && (
@@ -206,7 +206,7 @@ const Dashboard = () => {
                     </div>
                     <div className="space-y-4">
                         {(recentRequests || []).slice(0, 3).map((req) => (
-                            <div key={req._id || req.id} className="group flex items-center gap-5 p-4 rounded-[2rem] hover:bg-slate-50 transition-all border border-transparent hover:border-slate-100">
+                            <div key={req._id || req.id} className="group flex items-center gap-5 p-4 rounded-2xl sm:rounded-[2rem] hover:bg-slate-50 transition-all border border-transparent hover:border-slate-100">
                                 <div className="w-14 h-14 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600 font-black text-xl shadow-sm group-hover:bg-indigo-600 group-hover:text-white transition-colors">
                                     {(req.user?.name || req.resident?.name || req.name || 'U')[0]}
                                 </div>
@@ -246,9 +246,9 @@ const Dashboard = () => {
                         </div>
                     )}
                 </Card>
-                <div className="bg-gradient-to-br from-indigo-600 to-violet-700 p-8 rounded-[2.5rem] shadow-xl shadow-indigo-100 text-white relative overflow-hidden">
+                <div className="bg-gradient-to-br from-indigo-600 to-violet-700 p-4 sm:p-8 rounded-3xl sm:rounded-[2.5rem] shadow-xl shadow-indigo-100 text-white relative overflow-hidden">
                     <div className="relative z-10 h-full flex flex-col">
-                        <div className="flex items-center justify-between mb-6">
+                        <div className="flex items-center justify-between flex-wrap gap-3 mb-6">
                             <div className="flex items-center gap-3">
                                 <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-md">
                                     <Bell className="w-6 h-6 text-white" />

@@ -48,7 +48,7 @@ const Hero = () => {
                     </motion.div>
 
                     {/* Main Animated Title */}
-                    <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-[7rem] font-black text-white tracking-tight leading-[0.9] mb-8 px-4">
+                    <h1 className="text-3xl sm:text-5xl sm:text-6xl md:text-7xl lg:text-[7rem] font-black text-white tracking-tight leading-[0.9] mb-8 px-4">
                         <span className="block">
                             <motion.span
                                 initial={{ y: "100%" }}
@@ -88,7 +88,7 @@ const Hero = () => {
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                             href="#wings"
-                            className="px-10 py-5 bg-primary-600 text-white text-lg font-black rounded-2xl shadow-2xl shadow-primary-600/30 transition-all flex items-center justify-center gap-2"
+                            className="px-5 sm:px-10 py-5 bg-primary-600 text-white text-lg font-black rounded-2xl shadow-2xl shadow-primary-600/30 transition-all flex items-center justify-center gap-2"
                         >
                             Explore Wings <ChevronRight size={24} />
                         </motion.a>
@@ -100,7 +100,7 @@ const Hero = () => {
                             >
                                 <Link
                                     to="/signup"
-                                    className="px-10 py-5 bg-white text-gray-900 text-lg font-black rounded-2xl transition-all block"
+                                    className="px-5 sm:px-10 py-5 bg-white text-gray-900 text-lg font-black rounded-2xl transition-all block"
                                 >
                                     Get Started
                                 </Link>
@@ -113,15 +113,15 @@ const Hero = () => {
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1, delay: 1 }}
-                        className="hidden lg:flex bg-white/95 backdrop-blur-md p-8 rounded-[3rem] shadow-2xl border border-white/20 items-center gap-12"
+                        className="hidden lg:flex bg-white/95 backdrop-blur-md p-4 sm:p-8 rounded-3xl sm:rounded-[3rem] shadow-2xl border border-white/20 items-center gap-12"
                     >
                         <div className="flex flex-col">
-                            <span className="text-4xl font-black text-gray-900">12+</span>
+                            <span className="text-2xl sm:text-4xl font-black text-gray-900">12+</span>
                             <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">Wings Installed</span>
                         </div>
                         <div className="h-12 w-px bg-gray-100" />
                         <div className="flex flex-col">
-                            <span className="text-4xl font-black text-gray-900">500+</span>
+                            <span className="text-2xl sm:text-4xl font-black text-gray-900">500+</span>
                             <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">Happy Families</span>
                         </div>
                         <div className="h-12 w-px bg-gray-100" />

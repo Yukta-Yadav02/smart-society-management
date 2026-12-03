@@ -89,7 +89,7 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
       <div
         className={`fixed lg:sticky top-0 h-screen bg-white border-r border-slate-200 flex flex-col transition-all duration-300 z-50
           ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
-          ${isCollapsed ? 'w-20' : 'w-64'}
+          ${isCollapsed ? 'lg:w-20 w-64' : 'w-64'} max-w-[85vw]
         `}
       >
         {/* Logo & Header */}

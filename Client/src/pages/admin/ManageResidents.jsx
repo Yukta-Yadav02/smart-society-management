@@ -223,7 +223,7 @@ const ManageResidents = () => {
                         icon: Building2
                     },
                 ].map((stat, i) => (
-                    <div key={i} className="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm flex items-center justify-between group hover:border-indigo-100 transition-all">
+                    <div key={i} className="bg-white p-6 rounded-2xl sm:rounded-[2rem] border border-slate-100 shadow-sm flex items-center justify-between group hover:border-indigo-100 transition-all">
                         <div>
                             <p className="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">{stat.label}</p>
                             <p className={`text-3xl font-black ${stat.color.split(' ')[1]}`}>{stat.value}</p>
@@ -235,7 +235,7 @@ const ManageResidents = () => {
                 ))}
             </div>
 
-            <div className="bg-white p-2 rounded-[2rem] border border-slate-100 shadow-sm mb-10 flex flex-col md:flex-row gap-4">
+            <div className="bg-white p-2 rounded-2xl sm:rounded-[2rem] border border-slate-100 shadow-sm mb-10 flex flex-col md:flex-row gap-4">
                 <div className="relative flex-1">
                     <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
                     <input
@@ -273,8 +273,8 @@ const ManageResidents = () => {
                     </div>
                 ) : (
                     filteredResidents.map((res) => (
-                        <div key={res._id || res.id} className="bg-white rounded-[2.5rem] border border-slate-100 p-2 shadow-sm hover:shadow-xl hover:translate-y-[-4px] transition-all duration-300 group overflow-hidden">
-                            <div className="rounded-[2rem] bg-slate-50/50 p-6">
+                        <div key={res._id || res.id} className="bg-white rounded-3xl sm:rounded-[2.5rem] border border-slate-100 p-2 shadow-sm hover:shadow-xl hover:translate-y-[-4px] transition-all duration-300 group overflow-hidden">
+                            <div className="rounded-2xl sm:rounded-[2rem] bg-slate-50/50 p-6">
                                 <div className="flex justify-between items-start mb-6">
                                     <div className="flex items-center gap-4">
                                         <div className="w-16 h-16 rounded-[1.5rem] bg-white border border-slate-100 shadow-sm overflow-hidden p-1">
@@ -341,9 +341,9 @@ const ManageResidents = () => {
 
             {showModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md animate-in fade-in duration-300">
-                    <div className="bg-white rounded-[3rem] shadow-2xl w-full max-w-2xl overflow-hidden animate-in zoom-in-95 duration-300 border border-white/20">
+                    <div className="bg-white rounded-3xl sm:rounded-[3rem] shadow-2xl w-full max-w-2xl overflow-hidden animate-in zoom-in-95 duration-300 border border-white/20">
                         <form onSubmit={handleSubmit(onSubmit)}>
-                            <div className="p-10 pb-6 relative">
+                            <div className="p-5 sm:p-10 pb-6 relative">
                                 <button
                                     type="button"
                                     onClick={closeModal}
@@ -358,8 +358,8 @@ const ManageResidents = () => {
                                 <p className="text-slate-500 font-bold mt-1">{isEditing ? 'Update member details below.' : 'Register a new member to society records.'}</p>
                             </div>
 
-                            <div className="p-10 pt-4 grid grid-cols-2 gap-6">
-                                <div className="col-span-2 space-y-2">
+                            <div className="p-5 sm:p-10 pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                                <div className="sm:col-span-2 space-y-2">
                                     <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Full Name</label>
                                     <input
                                         {...register('name')}
@@ -390,7 +390,7 @@ const ManageResidents = () => {
                                     {errors.phone && <p className="text-rose-500 text-[10px] font-bold ml-1 flex items-center gap-1"><AlertCircle className="w-3.5 h-3.5" /> {errors.phone.message}</p>}
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-4 col-span-2">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:col-span-2">
                                     <div className="space-y-2">
                                         <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Wing</label>
                                         <select
@@ -410,7 +410,7 @@ const ManageResidents = () => {
                                     </div>
                                 </div>
 
-                                <div className="col-span-2 space-y-2">
+                                <div className="sm:col-span-2 space-y-2">
                                     <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Resident Type</label>
                                     <div className="flex gap-4">
                                         {['Owner', 'Tenant'].map((t) => (

@@ -154,7 +154,7 @@ const ResidentDashboard = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-10">
         {transferRequests.length > 0 && (
           <div className="lg:col-span-2">
-            <div className="bg-amber-50 border border-amber-200 rounded-[2.5rem] p-8 mb-8">
+            <div className="bg-amber-50 border border-amber-200 rounded-3xl sm:rounded-[2.5rem] p-4 sm:p-8 mb-8">
               <h2 className="text-xl font-black text-amber-800 mb-6 uppercase tracking-tight flex items-center gap-3">
                 <Bell className="w-6 h-6" />
                 Flat Transfer Requests ({transferRequests.length})
@@ -191,7 +191,7 @@ const ResidentDashboard = () => {
           </div>
         )}
 
-        <Card className="p-8">
+        <Card className="p-4 sm:p-8">
           <h2 className="text-xl font-black text-slate-800 mb-8 uppercase tracking-tight">Quick Actions</h2>
           <div className="grid grid-cols-2 gap-4">
             {[
@@ -203,7 +203,7 @@ const ResidentDashboard = () => {
               <button
                 key={i}
                 onClick={() => navigate(action.path)}
-                className={`${action.bg} hover:brightness-95 border border-transparent hover:border-slate-100 rounded-[2rem] p-6 text-center transition-all group`}
+                className={`${action.bg} hover:brightness-95 border border-transparent hover:border-slate-100 rounded-2xl sm:rounded-[2rem] p-6 text-center transition-all group`}
               >
                 <div className={`${action.bg} brightness-95 group-hover:scale-110 w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm transition-transform`}>
                   <action.icon className={`w-6 h-6 ${action.color}`} />
@@ -214,7 +214,7 @@ const ResidentDashboard = () => {
           </div>
         </Card>
 
-        <div className="bg-gradient-to-br from-indigo-600 to-violet-700 p-10 rounded-[3rem] shadow-xl shadow-indigo-100 text-white relative overflow-hidden flex flex-col justify-center">
+        <div className="bg-gradient-to-br from-indigo-600 to-violet-700 p-5 sm:p-10 rounded-3xl sm:rounded-[3rem] shadow-xl shadow-indigo-100 text-white relative overflow-hidden flex flex-col justify-center">
           <div className="relative z-10 text-center">
             <div className="w-20 h-20 bg-white/20 rounded-3xl flex items-center justify-center mb-8 backdrop-blur-md mx-auto">
               <Bell className="w-10 h-10 text-white" />
@@ -225,7 +225,7 @@ const ResidentDashboard = () => {
             </p>
             <button
               onClick={() => navigate('/resident/notices')}
-              className="mt-10 px-10 py-4 bg-white text-indigo-600 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-indigo-50 transition-colors shadow-lg"
+              className="mt-10 px-5 sm:px-10 py-4 bg-white text-indigo-600 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-indigo-50 transition-colors shadow-lg"
             >
               View Announcements
             </button>
@@ -235,7 +235,7 @@ const ResidentDashboard = () => {
         </div>
       </div>
 
-      <Card className="mt-8 p-10 overflow-hidden relative">
+      <Card className="mt-8 p-5 sm:p-10 overflow-hidden relative">
         <h2 className="text-xl font-black text-slate-800 mb-8 uppercase tracking-tight">Monthly Health Check</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 relative z-10">
           {[
@@ -243,11 +243,11 @@ const ResidentDashboard = () => {
             { label: 'Open Issues', value: (statsData.pendingComplaints || 0), icon: AlertTriangle, color: 'text-amber-600', bg: 'bg-amber-50' },
             { label: 'Unread Notices', value: (statsData.newNotices || 0), icon: Bell, color: 'text-purple-600', bg: 'bg-purple-50' },
           ].map((item, i) => (
-            <div key={i} className="text-center p-8 bg-slate-50/30 border border-slate-100/50 rounded-[3rem]">
+            <div key={i} className="text-center p-4 sm:p-8 bg-slate-50/30 border border-slate-100/50 rounded-3xl sm:rounded-[3rem]">
               <div className={`${item.bg} w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm`}>
                 <item.icon className={`w-7 h-7 ${item.color}`} />
               </div>
-              <p className={`text-4xl font-black ${item.color} mb-1 tracking-tighter`}>{item.value}</p>
+              <p className={`text-2xl sm:text-4xl font-black ${item.color} mb-1 tracking-tighter`}>{item.value}</p>
               <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">{item.label}</p>
             </div>
           ))}

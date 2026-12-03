@@ -126,7 +126,7 @@ const WingsLayout = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12 md:mb-16">
           <div>
-            <h2 className="text-5xl font-black text-slate-800 tracking-tight mb-4">
+            <h2 className="text-3xl sm:text-5xl font-black text-slate-800 tracking-tight mb-4">
               Explore Our Wings
             </h2>
             <p className="text-slate-500 text-lg font-medium">
@@ -165,7 +165,7 @@ const WingsLayout = () => {
                   <Card
                     key={wing._id}
                     onClick={() => handleWingSelect(wing)}
-                    className="p-10 text-center flex flex-col items-center"
+                    className="p-5 sm:p-10 text-center flex flex-col items-center"
                   >
                     <div className="w-24 h-24 mb-6 rounded-3xl overflow-hidden shadow-lg border-4 border-white">
                       <img
@@ -195,14 +195,14 @@ const WingsLayout = () => {
                 {flats.map((flat) => (
                   <Card
                     key={flat._id}
-                    className="p-8 group shadow-xl shadow-slate-200/50"
+                    className="p-4 sm:p-8 group shadow-xl shadow-slate-200/50"
                   >
                     <div className="flex justify-between items-start mb-6">
                       <div>
                         <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 block">
                           Unit
                         </span>
-                        <h4 className="text-4xl font-black text-slate-800">
+                        <h4 className="text-2xl sm:text-4xl font-black text-slate-800">
                           {flat.flatNumber}
                         </h4>
                       </div>

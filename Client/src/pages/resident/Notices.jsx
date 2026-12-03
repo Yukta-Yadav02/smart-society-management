@@ -67,13 +67,13 @@ const Notices = () => {
       {/* Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {filteredNotices.length === 0 ? (
-          <div className="col-span-full py-20 bg-white border border-dashed border-slate-200 rounded-[3rem] text-center flex flex-col items-center">
+          <div className="col-span-full py-20 bg-white border border-dashed border-slate-200 rounded-3xl sm:rounded-[3rem] text-center flex flex-col items-center">
             <Inbox size={64} className="text-slate-100 mb-6" />
             <p className="text-slate-400 font-black uppercase tracking-widest text-[10px]">No notices broadcasted yet.</p>
           </div>
         ) : (
           filteredNotices.map((notice) => (
-            <Card key={notice._id || notice.id} className="p-8 relative overflow-hidden group flex flex-col hover:shadow-2xl hover:shadow-indigo-100 transition-all">
+            <Card key={notice._id || notice.id} className="p-4 sm:p-8 relative overflow-hidden group flex flex-col hover:shadow-2xl hover:shadow-indigo-100 transition-all">
               <div className="flex items-center gap-4 mb-6">
                 <div className="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:rotate-12 transition-transform duration-500 border border-indigo-100 shadow-sm">
                   <Bell size={20} />

@@ -112,10 +112,10 @@ const Dashboard = () => {
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="bg-white rounded-[3rem] p-10 border border-gray-100 shadow-xl shadow-gray-200/50"
+              className="bg-white rounded-3xl sm:rounded-[3rem] p-5 sm:p-10 border border-gray-100 shadow-xl shadow-gray-200/50"
             >
               <div className="relative w-32 h-32 mx-auto mb-8">
-                <div className="w-full h-full bg-primary-600 rounded-[2.5rem] flex items-center justify-center text-white text-5xl font-black shadow-2xl shadow-primary-200">
+                <div className="w-full h-full bg-primary-600 rounded-3xl sm:rounded-[2.5rem] flex items-center justify-center text-white text-3xl sm:text-5xl font-black shadow-2xl shadow-primary-200">
                   {user?.name?.charAt(0) || 'G'}
                 </div>
                 <div className="absolute -bottom-2 -right-2 w-10 h-10 bg-white rounded-2xl shadow-xl flex items-center justify-center text-primary-600 border border-gray-50">
@@ -133,7 +133,7 @@ const Dashboard = () => {
               </div>
 
               <div className="space-y-4">
-                <div className="flex items-center gap-4 bg-gray-50 p-6 rounded-[2rem] border border-gray-100/50">
+                <div className="flex items-center gap-4 bg-gray-50 p-6 rounded-2xl sm:rounded-[2rem] border border-gray-100/50">
                   <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-gray-400 shadow-sm">
                     <Mail size={20} />
                   </div>
@@ -147,7 +147,7 @@ const Dashboard = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 bg-gray-50 p-6 rounded-[2rem] border border-gray-100/50">
+                <div className="flex items-center gap-4 bg-gray-50 p-6 rounded-2xl sm:rounded-[2rem] border border-gray-100/50">
                   <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-gray-400 shadow-sm">
                     <Calendar size={20} />
                   </div>
@@ -169,9 +169,9 @@ const Dashboard = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-white rounded-[3rem] p-10 border border-gray-100 shadow-xl shadow-gray-200/50 h-full"
+              className="bg-white rounded-3xl sm:rounded-[3rem] p-5 sm:p-10 border border-gray-100 shadow-xl shadow-gray-200/50 h-full"
             >
-              <div className="flex items-center justify-between mb-10">
+              <div className="flex items-center justify-between flex-wrap gap-3 mb-10">
                 <div>
                   <h2 className="text-3xl font-black text-gray-900 tracking-tight">
                     Access Requests
@@ -197,7 +197,7 @@ const Dashboard = () => {
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.1 }}
-                      className="relative group p-8 bg-gray-50 rounded-[2.5rem] border border-transparent hover:border-primary-100 hover:bg-white hover:shadow-2xl transition-all duration-500"
+                      className="relative group p-4 sm:p-8 bg-gray-50 rounded-3xl sm:rounded-[2.5rem] border border-transparent hover:border-primary-100 hover:bg-white hover:shadow-2xl transition-all duration-500"
                     >
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                         <div className="flex items-center gap-6">

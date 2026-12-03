@@ -490,7 +490,7 @@ const Maintenance = () => {
 
             {/* Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-                <div className="bg-white p-7 rounded-[2.5rem] border border-slate-100 shadow-sm flex items-center gap-5">
+                <div className="bg-white p-7 rounded-3xl sm:rounded-[2.5rem] border border-slate-100 shadow-sm flex items-center gap-5">
                     <div className="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shadow-inner">
                         <IndianRupee className="w-7 h-7" />
                     </div>
@@ -499,7 +499,7 @@ const Maintenance = () => {
                         <p className="text-3xl font-black text-slate-800 tracking-tight">₹{totalCollected + totalPending}</p>
                     </div>
                 </div>
-                <div className="bg-emerald-50/50 p-7 rounded-[2.5rem] border border-emerald-100 shadow-sm flex items-center gap-5">
+                <div className="bg-emerald-50/50 p-7 rounded-3xl sm:rounded-[2.5rem] border border-emerald-100 shadow-sm flex items-center gap-5">
                     <div className="w-14 h-14 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shadow-lg shadow-emerald-200">
                         <CheckCircle2 className="w-7 h-7" />
                     </div>
@@ -508,7 +508,7 @@ const Maintenance = () => {
                         <p className="text-3xl font-black text-emerald-600 tracking-tight">₹{totalCollected}</p>
                     </div>
                 </div>
-                <div className="bg-amber-50/50 p-7 rounded-[2.5rem] border border-amber-100 shadow-sm flex items-center gap-5">
+                <div className="bg-amber-50/50 p-7 rounded-3xl sm:rounded-[2.5rem] border border-amber-100 shadow-sm flex items-center gap-5">
                     <div className="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center shadow-lg shadow-amber-200">
                         <Clock className="w-7 h-7" />
                     </div>
@@ -520,7 +520,7 @@ const Maintenance = () => {
             </div>
 
             {/* Search & Filter */}
-            <div className="bg-white p-2 rounded-[2rem] border border-slate-100 shadow-sm mb-8">
+            <div className="bg-white p-2 rounded-2xl sm:rounded-[2rem] border border-slate-100 shadow-sm mb-8">
                 <div className="flex flex-col md:flex-row gap-2">
                     <div className="relative flex-1">
                         <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
@@ -540,7 +540,7 @@ const Maintenance = () => {
                             🔽 Filters
                         </button>
                         {showFilters && (
-                            <div className="absolute top-full right-0 mt-2 bg-white rounded-2xl shadow-xl border border-slate-200 p-4 z-50 min-w-[300px]">
+                            <div className="absolute top-full right-0 mt-2 bg-white rounded-2xl shadow-xl border border-slate-200 p-4 z-50 min-w-[260px] max-w-[calc(100vw-2rem)]">
                                 <div className="space-y-4">
                                     {/* Status Filter */}
                                     <div>
@@ -668,7 +668,7 @@ const Maintenance = () => {
             {/* Maintenance Cards */}
             {/* Maintenance Records Cards */}
             <div className="mb-8">
-                <div className="flex items-center justify-between mb-8">
+                <div className="flex items-center justify-between flex-wrap gap-3 mb-8">
                     <h2 className="text-2xl font-black text-slate-800 tracking-tight flex items-center gap-3">
                         {filterType === 'Special' ? '🎯 Special Charges' : filterType === 'Monthly' ? '📅 Monthly Maintenance' : '📋 All Records'}
                         <span className="bg-indigo-50 text-indigo-600 text-xs px-3 py-1 rounded-full font-bold shadow-sm border border-indigo-100/50">{filteredRecords.length}</span>
@@ -677,7 +677,7 @@ const Maintenance = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {filteredRecords.map((r) => (
-                        <div key={r._id || r.id} className="group relative bg-white rounded-[2rem] border border-slate-100 shadow-sm hover:shadow-2xl hover:shadow-indigo-100/50 transition-all duration-500 overflow-hidden hover:-translate-y-1">
+                        <div key={r._id || r.id} className="group relative bg-white rounded-2xl sm:rounded-[2rem] border border-slate-100 shadow-sm hover:shadow-2xl hover:shadow-indigo-100/50 transition-all duration-500 overflow-hidden hover:-translate-y-1">
                             {/* Top Accent Bar */}
                             <div className={`h-1.5 w-full ${r.status === 'PAID' ? 'bg-gradient-to-r from-emerald-400 to-teal-500' : r.status === 'OVERDUE' ? 'bg-gradient-to-r from-red-500 to-rose-600' : 'bg-gradient-to-r from-amber-400 to-orange-500'}`} />
 
@@ -786,9 +786,9 @@ const Maintenance = () => {
             {/* MODALS */}
             {showCommonModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md animate-in fade-in duration-300">
-                    <div className="bg-white rounded-[3rem] shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-300 border border-white/20">
+                    <div className="bg-white rounded-3xl sm:rounded-[3rem] shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-300 border border-white/20">
                         <form onSubmit={commonForm.handleSubmit(onGenerateCommon)} className="flex flex-col max-h-[90vh]">
-                            <div className="p-10 pb-6 relative text-center flex-shrink-0">
+                            <div className="p-5 sm:p-10 pb-6 relative text-center flex-shrink-0">
                                 <button type="button" onClick={() => setShowCommonModal(false)} className="absolute right-8 top-8 w-10 h-10 rounded-full hover:bg-slate-50 flex items-center justify-center text-slate-400">
                                     <X className="w-6 h-6" />
                                 </button>
@@ -799,7 +799,7 @@ const Maintenance = () => {
                                 <p className="text-slate-500 font-medium mt-1">Generate maintenance for ALL occupied flats</p>
                             </div>
 
-                            <div className="p-8 pt-4 space-y-6 overflow-y-auto flex-1">
+                            <div className="p-4 sm:p-8 pt-4 space-y-6 overflow-y-auto flex-1">
                                 <div className="space-y-2">
                                     <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Monthly Amount (₹)</label>
                                     <input {...commonForm.register('amount')} placeholder="e.g. 2500" className="w-full px-6 py-4 rounded-2xl bg-slate-50 border border-transparent font-bold text-slate-700 focus:bg-white focus:border-indigo-100 outline-none" />
@@ -835,7 +835,7 @@ const Maintenance = () => {
                                                     ))}
                                                 </div>
                                             </div>
-                                            <div className="grid grid-cols-5 gap-2 max-h-48 overflow-y-auto p-3 bg-slate-50 rounded-2xl border border-slate-100">
+                                            <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 max-h-48 overflow-y-auto p-3 bg-slate-50 rounded-2xl border border-slate-100">
                                                 {flats
                                                     .filter(f => commonWingSearch === 'All' || f.wing?.name === commonWingSearch)
                                                     .map(f => (
@@ -913,7 +913,7 @@ const Maintenance = () => {
                                 </div>
                             </div>
                             
-                            <div className="p-8 pt-4 flex-shrink-0">
+                            <div className="p-4 sm:p-8 pt-4 flex-shrink-0">
                                 <button type="submit" className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-black py-5 rounded-2xl shadow-xl shadow-indigo-200 hover:shadow-2xl hover:from-indigo-700 hover:to-purple-700 transition-all uppercase tracking-widest text-xs">
                                     ⚡ Generate Bills for All Flats
                                 </button>
@@ -925,9 +925,9 @@ const Maintenance = () => {
 
             {showSpecialModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md animate-in fade-in duration-300">
-                    <div className="bg-white rounded-[3rem] shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-300 border border-white/20">
+                    <div className="bg-white rounded-3xl sm:rounded-[3rem] shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-300 border border-white/20">
                         <form onSubmit={specialForm.handleSubmit(onAddSpecial)}>
-                            <div className="p-8 pb-4 relative text-center border-b border-slate-50">
+                            <div className="p-4 sm:p-8 pb-4 relative text-center border-b border-slate-50">
                                 <button type="button" onClick={() => setShowSpecialModal(false)} className="absolute right-6 top-6 w-8 h-8 rounded-full hover:bg-slate-50 flex items-center justify-center text-slate-400">
                                     <X className="w-5 h-5" />
                                 </button>
@@ -935,7 +935,7 @@ const Maintenance = () => {
                                 <p className="text-slate-500 text-xs font-medium mt-1">Add charges for specific flats.</p>
                             </div>
 
-                            <div className="p-8 pt-6 space-y-4">
+                            <div className="p-4 sm:p-8 pt-6 space-y-4">
                                 <div className="space-y-3">
                                     <div className="flex items-center justify-between bg-slate-50 p-4 rounded-2xl">
                                         <span className="text-sm font-bold text-slate-700">Send to All Flats</span>

@@ -175,7 +175,7 @@ const Navbar = () => {
                                                 initial={{ opacity: 0, y: 10, scale: 0.95 }}
                                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                                 exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                                                className="absolute right-0 mt-3 w-64 bg-white rounded-[2rem] shadow-2xl shadow-primary-600/10 border border-primary-50 overflow-hidden z-50 p-2"
+                                                className="absolute right-0 mt-3 w-64 bg-white rounded-2xl sm:rounded-[2rem] shadow-2xl shadow-primary-600/10 border border-primary-50 overflow-hidden z-50 p-2"
                                             >
                                                 <div className="p-4 mb-2 border-b border-gray-50 flex items-center gap-3">
                                                     <div className={`w-12 h-12 rounded-full flex items-center justify-center text-white text-sm font-black shadow-lg ${roleBgClass(user.role)}`}>

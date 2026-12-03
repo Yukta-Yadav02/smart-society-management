@@ -52,7 +52,7 @@ const Profile = () => {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
                 {/* Left Column - Identity */}
                 <div className="space-y-8">
-                    <Card className="p-10 text-center relative overflow-hidden group">
+                    <Card className="p-5 sm:p-10 text-center relative overflow-hidden group">
                         <div className="w-36 h-36 rounded-3xl bg-slate-50 mx-auto flex items-center justify-center text-indigo-600 border-[6px] border-white shadow-xl mb-6 relative group-hover:scale-105 transition-transform duration-500">
                             <Building2 size={64} />
                         </div>
@@ -65,7 +65,7 @@ const Profile = () => {
 
                 {/* Right Column - Detailed Form */}
                 <div className="lg:col-span-2 space-y-8">
-                    <Card className="p-10">
+                    <Card className="p-5 sm:p-10">
                         <h3 className="text-xl font-black text-slate-800 mb-8 flex items-center gap-3 uppercase tracking-tight">
                             <User className="text-indigo-600" size={20} />
                             Admin Information

@@ -284,12 +284,12 @@ const VisitorHistory = () => {
             {/* Visitor Table */}
             <div className="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
                 {loading ? (
-                    <div className="p-12 text-center">
+                    <div className="p-6 sm:p-12 text-center">
                         <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-purple-600 border-t-transparent"></div>
                         <p className="mt-4 text-slate-600">Loading visitor history...</p>
                     </div>
                 ) : filteredVisitors.length === 0 ? (
-                    <div className="p-12 text-center">
+                    <div className="p-6 sm:p-12 text-center">
                         <History className="w-16 h-16 text-slate-300 mx-auto mb-4" />
                         <p className="text-slate-600 font-semibold">No visitors found</p>
                         <p className="text-sm text-slate-500 mt-2">Try adjusting your filters</p>

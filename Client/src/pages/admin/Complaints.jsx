@@ -149,7 +149,7 @@ const Complaints = () => {
                     const isLoading = actionLoading.has(complaintId);
                     return (
                     <Card key={complaintId} className="p-2 overflow-hidden group relative flex flex-col">
-                        <div className="p-8 flex-1 bg-slate-50/50 rounded-[2rem] flex flex-col">
+                        <div className="p-4 sm:p-8 flex-1 bg-slate-50/50 rounded-2xl sm:rounded-[2rem] flex flex-col">
                             <div className="flex justify-between items-start mb-6">
                                 <Badge variant={complaint.status === 'RESOLVED' ? 'success' : complaint.status === 'OPEN' ? 'warning' : 'danger'}>
                                     <div className="flex items-center gap-1.5">

@@ -34,9 +34,6 @@ const DashboardLayout = () => {
         logout();
     };
 
-    console.log('Current user:', user);
-    console.log('Current path:', location.pathname);
-
     if (!user) {
         return <Navigate to="/login" replace />;
     }
@@ -47,7 +44,6 @@ const DashboardLayout = () => {
     if (path.startsWith('/admin')) {
         const userRole = user.role?.toUpperCase();
         if (userRole !== 'ADMIN') {
-            console.log('Access denied - User role:', user.role, 'Required: ADMIN');
             return <Navigate to="/login" replace />;
         }
     }
@@ -67,7 +63,6 @@ const DashboardLayout = () => {
     if (path.startsWith('/security')) {
         const userRole = user.role?.toUpperCase();
         if (userRole !== 'SECURITY') {
-            console.log('Access denied - User role:', user.role, 'Required: SECURITY');
             return <Navigate to="/login" replace />;
         }
     }
@@ -79,7 +74,7 @@ const DashboardLayout = () => {
                 setMobileOpen={setMobileSidebarOpen}
             />
 
-            <main className="flex-1 transition-all duration-300 w-full">
+            <main className="flex-1 min-w-0 transition-all duration-300 w-full">
                 {/* Top Header */}
                 <header className="h-16 bg-white/80 backdrop-blur-md border-b border-slate-100 flex items-center justify-between px-4 lg:px-8 sticky top-0 z-10">
                     {/* Mobile Menu Button - Visible on small screens */}

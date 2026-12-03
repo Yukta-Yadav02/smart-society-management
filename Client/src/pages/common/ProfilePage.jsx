@@ -36,7 +36,7 @@ const ProfilePage = () => {
         setIsEditing(false);
     };
 
-    if (!user) return <div className="p-10 text-center">Loading Profile...</div>;
+    if (!user) return <div className="p-5 sm:p-10 text-center">Loading Profile...</div>;
 
     const RoleBadge = () => (
         <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-white ${roleBgClass(user.role)}`}>
@@ -60,7 +60,7 @@ const ProfilePage = () => {
                 {/* Left Column: Avatar & Quick Stats */}
                 <div className="flex-shrink-0 flex flex-col items-center md:items-start space-y-4">
                     <div className="relative group">
-                        <div className={`w-32 h-32 rounded-3xl border-4 border-white shadow-xl flex items-center justify-center text-4xl font-bold text-white overflow-hidden ${roleBgClass(user.role)}`}>
+                        <div className={`w-32 h-32 rounded-3xl border-4 border-white shadow-xl flex items-center justify-center text-2xl sm:text-4xl font-bold text-white overflow-hidden ${roleBgClass(user.role)}`}>
                             {user.image ? (
                                 <img src={user.image} alt={user.name} className="w-full h-full object-cover" />
                             ) : (

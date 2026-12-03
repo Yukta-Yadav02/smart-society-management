@@ -54,7 +54,7 @@ const SocietyOverview = () => {
                         <span className="text-primary-600 font-black text-xs uppercase tracking-[0.2em] mb-2 block">
                             Society Facilities
                         </span>
-                        <h2 className="text-5xl font-black text-gray-900 tracking-tight">
+                        <h2 className="text-3xl sm:text-5xl font-black text-gray-900 tracking-tight">
                             Lifestyle Amenities
                         </h2>
                     </div>
@@ -73,7 +73,7 @@ const SocietyOverview = () => {
                                 key={index}
                                 className="w-[300px] flex-shrink-0"
                             >
-                                <div className="bg-white rounded-[2.5rem] overflow-hidden shadow-xl shadow-gray-100/50 border border-gray-100 flex flex-col h-[420px] relative group/card transition-all duration-500 hover:border-primary-100">
+                                <div className="bg-white rounded-3xl sm:rounded-[2.5rem] overflow-hidden shadow-xl shadow-gray-100/50 border border-gray-100 flex flex-col h-[420px] relative group/card transition-all duration-500 hover:border-primary-100">
                                     {/* Colorful Top Line */}
                                     <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary-400 via-primary-600 to-primary-400 z-10" />
 
@@ -90,7 +90,7 @@ const SocietyOverview = () => {
                                         </div>
                                     </div>
 
-                                    <div className="p-8 flex-1 flex flex-col justify-center">
+                                    <div className="p-4 sm:p-8 flex-1 flex flex-col justify-center">
                                         <h3 className="text-xl font-black text-gray-900 mb-2">{item.name}</h3>
                                         <p className="text-gray-400 font-semibold text-sm leading-relaxed">
                                             {item.desc}

@@ -130,7 +130,7 @@ const RequestAccess = () => {
   if (isSubmitted) {
     return (
       <div className="min-h-screen pt-20 flex items-center justify-center bg-slate-50 px-4">
-        <Card className="max-w-md w-full p-10 text-center animate-in zoom-in duration-500 shadow-2xl">
+        <Card className="max-w-md w-full p-5 sm:p-10 text-center animate-in zoom-in duration-500 shadow-2xl">
           <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-6">
             <CheckCircle className="text-emerald-500" size={40} />
           </div>
@@ -159,7 +159,7 @@ const RequestAccess = () => {
 
         <div className="flex flex-col lg:flex-row items-start justify-between gap-4 mb-12">
           <div>
-            <h2 className="text-4xl font-black text-slate-800 tracking-tight">Request Flat Access</h2>
+            <h2 className="text-2xl sm:text-4xl font-black text-slate-800 tracking-tight">Request Flat Access</h2>
             <p className="text-slate-500 mt-1 font-medium italic">Complete the 3-step verification process</p>
           </div>
           <div className="flex items-center gap-4 bg-white p-2 rounded-2xl border border-slate-100 shadow-sm">
@@ -176,7 +176,7 @@ const RequestAccess = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-6">
-            <Card className="p-8 shadow-xl shadow-slate-200/50 relative overflow-hidden">
+            <Card className="p-4 sm:p-8 shadow-xl shadow-slate-200/50 relative overflow-hidden">
               {/* STEP 1: Basic & Ownership */}
               {step === 1 && (
                 <div className="space-y-8 animate-in slide-in-from-right duration-300">
@@ -187,7 +187,7 @@ const RequestAccess = () => {
                     <h3 className="text-xl font-black text-slate-800 uppercase tracking-tight">Flat Information</h3>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                     <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
                       <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 block text-center">Wing</span>
                       <p className="text-xl font-black text-slate-800 text-center">{wing}</p>
@@ -380,7 +380,7 @@ const RequestAccess = () => {
               </div>
             </Card>
 
-            <div className="bg-gradient-to-br from-indigo-600 to-violet-700 p-8 rounded-[2.5rem] text-white shadow-xl shadow-indigo-100">
+            <div className="bg-gradient-to-br from-indigo-600 to-violet-700 p-4 sm:p-8 rounded-3xl sm:rounded-[2.5rem] text-white shadow-xl shadow-indigo-100">
               <p className="text-xs font-black uppercase tracking-widest mb-2 opacity-80">Security Note</p>
               <p className="text-sm font-medium leading-relaxed">
                 Your data is stored securely and only accessible to verified society management.

@@ -259,9 +259,9 @@ const ManageFlats = () => {
             {/* [OWNERSHIP FLOW] - Premium Initialization Modal */}
             {showOwnershipModal && (
                 <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-md animate-in fade-in duration-300">
-                    <div className="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-2xl overflow-hidden border border-white/20 animate-in zoom-in-95 duration-300">
+                    <div className="bg-white rounded-3xl sm:rounded-[2.5rem] shadow-2xl w-full max-w-2xl overflow-hidden border border-white/20 animate-in zoom-in-95 duration-300">
                         {!ownershipSummary ? (
-                            <div className="p-10">
+                            <div className="p-5 sm:p-10">
                                 <div className="flex justify-between items-start mb-8">
                                     <div className="w-16 h-16 bg-indigo-50 rounded-2xl flex items-center justify-center border border-indigo-100 shadow-sm">
                                         <ShieldCheck className="w-8 h-8 text-indigo-600" />
@@ -308,7 +308,7 @@ const ManageFlats = () => {
                                 </div>
                             </div>
                         ) : (
-                            <div className="p-10 text-center">
+                            <div className="p-5 sm:p-10 text-center">
                                 <div className="w-20 h-20 bg-emerald-50 rounded-3xl flex items-center justify-center border border-emerald-100 shadow-sm mx-auto mb-6 animate-bounce">
                                     <ShieldCheck className="w-10 h-10 text-emerald-600" />
                                 </div>
@@ -528,7 +528,7 @@ const ManageFlats = () => {
 
                     <Card
                         onClick={() => setShowAddModal(true)}
-                        className="p-8 border-2 border-dashed border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/30 cursor-pointer transition-all group min-h-[280px] flex flex-col items-center justify-center"
+                        className="p-4 sm:p-8 border-2 border-dashed border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/30 cursor-pointer transition-all group min-h-[280px] flex flex-col items-center justify-center"
                         hover={false}
                     >
                         <div className="w-16 h-16 rounded-full border-2 border-dashed border-slate-300 group-hover:border-indigo-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-all">
@@ -745,7 +745,7 @@ const ManageFlats = () => {
                             </button>
                         </div>
 
-                        <div className="p-8 space-y-6">
+                        <div className="p-4 sm:p-8 space-y-6">
                             <div className="grid grid-cols-2 gap-6">
                                 <div className="space-y-1">
                                     <p className="text-[10px] uppercase tracking-widest text-slate-400 font-black">Wing / Block</p>

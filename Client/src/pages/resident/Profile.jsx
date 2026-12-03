@@ -87,9 +87,9 @@ const Profile = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
         {/* Profile Snapshot */}
         <div className="space-y-8">
-          <Card className="p-10 text-center relative overflow-hidden group">
+          <Card className="p-5 sm:p-10 text-center relative overflow-hidden group">
             <div className="w-36 h-36 rounded-3xl bg-indigo-600 mx-auto flex items-center justify-center text-white border-[6px] border-white shadow-2xl mb-6 relative group-hover:scale-105 transition-transform duration-500 overflow-hidden">
-              <span className="text-5xl font-black">{(user?.name || 'R')[0]}</span>
+              <span className="text-3xl sm:text-5xl font-black">{(user?.name || 'R')[0]}</span>
             </div>
             <h2 className="text-2xl font-black text-slate-800 tracking-tight uppercase mb-1">{user?.name || 'Resident Name'}</h2>
             <p className="text-slate-400 font-bold text-xs uppercase tracking-widest mb-6">{user?.role || 'RESIDENT'}</p>
@@ -110,7 +110,7 @@ const Profile = () => {
 
         {/* Main Forms */}
         <div className="lg:col-span-2 space-y-8">
-          <Card className="p-10">
+          <Card className="p-5 sm:p-10">
             <h3 className="text-xl font-black text-slate-800 mb-8 flex items-center gap-3 uppercase tracking-tight">
               <User className="text-indigo-600" size={20} />
               Identity Information

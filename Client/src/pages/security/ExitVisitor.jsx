@@ -120,7 +120,7 @@ const ExitVisitor = () => {
             className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 hover:shadow-xl transition-all duration-300"
           >
             {/* Visitor Info */}
-            <div className="flex items-start justify-between mb-4">
+            <div className="flex items-start justify-between flex-wrap gap-3 mb-4">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 bg-gradient-to-br from-slate-600 to-slate-800 rounded-xl flex items-center justify-center text-white font-bold text-lg">
                   {visitor.name.charAt(0)}

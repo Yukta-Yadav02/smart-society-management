@@ -179,8 +179,8 @@ const Notices = () => {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {filteredNotices.map((notice) => (
-                    <div key={notice._id || notice.id} className="bg-white rounded-[2.5rem] border border-slate-100 p-2 shadow-sm hover:shadow-xl hover:translate-y-[-4px] transition-all duration-300 group overflow-hidden relative">
-                        <div className="rounded-[2.2rem] bg-slate-50/50 p-8 sm:p-10">
+                    <div key={notice._id || notice.id} className="bg-white rounded-3xl sm:rounded-[2.5rem] border border-slate-100 p-2 shadow-sm hover:shadow-xl hover:translate-y-[-4px] transition-all duration-300 group overflow-hidden relative">
+                        <div className="rounded-[2.2rem] bg-slate-50/50 p-4 sm:p-8 sm:p-10">
                             <div className="flex justify-between items-start mb-8">
                                 <div className="flex items-center gap-5">
                                     <div className="w-16 h-16 rounded-[1.5rem] flex items-center justify-center shadow-lg transform transition-transform group-hover:rotate-12 duration-500 z-10 bg-white text-indigo-600 border border-slate-100 shadow-sm">
@@ -203,7 +203,7 @@ const Notices = () => {
                                 </button>
                             </div>
 
-                            <div className="bg-white/70 p-6 sm:p-8 rounded-[2rem] border border-white shadow-sm mb-2 min-h-[120px]">
+                            <div className="bg-white/70 p-6 sm:p-8 rounded-2xl sm:rounded-[2rem] border border-white shadow-sm mb-2 min-h-[120px]">
                                 <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-bold">
                                     {notice.message}
                                 </p>
@@ -289,7 +289,7 @@ const Notices = () => {
             {showDeleteModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-300">
                     <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-300">
-                        <div className="p-8 text-center">
+                        <div className="p-4 sm:p-8 text-center">
                             <div className="w-16 h-16 bg-rose-50 rounded-full flex items-center justify-center mx-auto mb-4">
                                 <Trash2 className="w-8 h-8 text-rose-500" />
                             </div>

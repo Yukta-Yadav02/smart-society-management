@@ -56,7 +56,7 @@ const Login = () => {
                     <p className="text-gray-600 mt-2">Log in to your Gokuldham Resident account</p>
                 </div>
 
-                <div className="bg-white p-8 rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100">
+                <div className="bg-white p-4 sm:p-8 rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100">
                     {error && (
                         <div className="mb-6 p-4 bg-red-50 border border-red-100 rounded-2xl flex items-center gap-3 text-red-600 text-sm font-medium animate-shake">
                             <AlertCircle size={18} />

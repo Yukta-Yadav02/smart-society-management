@@ -182,14 +182,14 @@ const Maintenance = () => {
       {/* Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
         {filteredRecords.length === 0 ? (
-          <div className="col-span-full py-20 bg-white border border-dashed border-slate-200 rounded-[3rem] text-center flex flex-col items-center">
+          <div className="col-span-full py-20 bg-white border border-dashed border-slate-200 rounded-3xl sm:rounded-[3rem] text-center flex flex-col items-center">
             <CreditCard size={64} className="text-slate-100 mb-6" />
             <p className="text-slate-400 font-black uppercase tracking-widest text-[10px]">No billing records assigned to your flat.</p>
           </div>
         ) : (
           filteredRecords.map((bill) => (
             <Card key={bill._id || bill.id} className="p-2 overflow-hidden flex flex-col group">
-              <div className={`rounded-[2rem] p-8 flex-1 ${
+              <div className={`rounded-2xl sm:rounded-[2rem] p-4 sm:p-8 flex-1 ${
                 bill.status === 'PAID' ? 'bg-emerald-50/20' :
                 bill.status === 'OVERDUE' ? 'bg-red-50/30' :
                 'bg-rose-50/20'}`}>
@@ -221,7 +221,7 @@ const Maintenance = () => {
 
                   <div className="pt-4 border-t border-slate-200/50">
                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Amount Due</p>
-                    <p className="text-4xl font-black text-slate-800 tracking-tighter tabular-nums flex items-baseline gap-1">
+                    <p className="text-2xl sm:text-4xl font-black text-slate-800 tracking-tighter tabular-nums flex items-baseline gap-1">
                       <span className="text-base opacity-40">₹</span>{bill.amount}
                     </p>
                   </div>

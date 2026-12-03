@@ -17,7 +17,7 @@ const StatCard = ({
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay }}
             onClick={onClick}
-            className={`bg-white p-6 rounded-[2.5rem] border border-slate-100 shadow-sm transition-all duration-300 group ${onClick ? 'cursor-pointer hover:shadow-xl hover:translate-y-[-4px] hover:border-indigo-100' : ''
+            className={`bg-white p-6 rounded-3xl sm:rounded-[2.5rem] border border-slate-100 shadow-sm transition-all duration-300 group ${onClick ? 'cursor-pointer hover:shadow-xl hover:translate-y-[-4px] hover:border-indigo-100' : ''
                 }`}
         >
             <div className="flex justify-between items-start mb-4">

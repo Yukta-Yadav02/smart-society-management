@@ -33,6 +33,7 @@ export const FLAT_API = {
   DELETE: (flatId) => BASE_URL + `/flat/${flatId}`,
   // [OWNERSHIP FLOW] - Initialize ownership for all unassigned flats
   INITIALIZE_OWNERSHIP: BASE_URL + "/flat/initialize-ownership",
+  GET_OWNERS: BASE_URL + "/flat/owners",
 };
 
 /* ================= FLAT REQUEST ================= */
