@@ -5,15 +5,10 @@ const User = require("../models/User");
 ========================= */
 exports.protect = async (req, res, next) => {
   try {
-    let token = req.cookies.token ||
-                  req.body.token ||
-                  req.header("Authorization")?.replace("Bearer ", "");
-    
-    // Also check lowercase authorization header
-    if (!token && req.headers.authorization) {
-      token = req.headers.authorization.replace("Bearer ", "");
-    }
-                  
+    const token =
+      req.cookies?.token ||
+      req.header("Authorization")?.replace("Bearer ", "");
+
     if (!token) {
       return res.status(401).json({
         success: false,
@@ -23,9 +18,19 @@ exports.protect = async (req, res, next) => {
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
+    // Re-check the user in DB so deleted/deactivated accounts and role
+    // changes take effect immediately (not only after token expiry)
+    const dbUser = await User.findById(decoded.id).select("role isActive");
+    if (!dbUser || dbUser.isActive === false) {
+      return res.status(401).json({
+        success: false,
+        message: "Not authorized, account not available",
+      });
+    }
+
     req.user = {
       id: decoded.id,
-      role: decoded.role,
+      role: dbUser.role,
     };
 
     next();
@@ -61,7 +66,7 @@ exports.authorizeRoles = (...roles) => {
 
 exports.hasFlat = async (req, res, next) => {
   const user = await User.findById(req.user.id);
-  if (!user.flat) {
+  if (!user || !user.flat) {
     return res.status(403).json({
       success: false,
       message: "You cannot perform this action without a flat",

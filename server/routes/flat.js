@@ -9,7 +9,7 @@ router.post("/",
     authorizeRoles("ADMIN"),
     createFlat);
 
-router.get("/owners", getOwners);
+router.get("/owners", protect, authorizeRoles("ADMIN"), getOwners);
 
 router.get("/wing/:wingId", getFlatsByBlock);
 

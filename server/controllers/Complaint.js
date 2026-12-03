@@ -52,7 +52,6 @@ exports.getMyComplaints = async (req, res) => {
     const complaints = await Complaint.find({ user: req.user.id })
       .populate("flat", "flatNumber")
       .sort({ createdAt: -1 });
-     console.log(complaints)
     res.json({ success: true, data: complaints });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });

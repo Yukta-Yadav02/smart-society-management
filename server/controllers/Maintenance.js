@@ -382,8 +382,6 @@ exports.getMyMaintenance = async (req, res) => {
 // RESIDENT → fake payment
 exports.payMaintenance = async (req, res) => {
   try {
-    console.log('Payment request received for ID:', req.params.id);
-
     const maintenance = await Maintenance.findById(req.params.id).populate({
       path: 'flat',
       select: 'flatNumber wing',
@@ -395,6 +393,13 @@ exports.payMaintenance = async (req, res) => {
       return res.status(404).json({
         success: false,
         message: "Maintenance not found",
+      });
+    }
+
+    if (!user.flat) {
+      return res.status(403).json({
+        success: false,
+        message: "You cannot pay without an assigned flat",
       });
     }
 

@@ -25,7 +25,7 @@ router.post(
   createSecurity
 );
 
-router.put("/toggle-status/", protect, authorizeRoles("ADMIN"), toggleUserStatus);
+router.put("/toggle-status/:id", protect, authorizeRoles("ADMIN"), toggleUserStatus);
 
 // Get current user profile
 router.get("/profile", protect, getProfile);

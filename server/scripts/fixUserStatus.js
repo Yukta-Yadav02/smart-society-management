@@ -6,7 +6,7 @@ require('dotenv').config();
 
 const fixUserStatus = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI);
+    await mongoose.connect(process.env.MONGO_URL || process.env.MONGO_URI);
     console.log('Connected to database');
 
     const activeResidents = await User.find({ 

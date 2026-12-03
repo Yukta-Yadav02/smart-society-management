@@ -10,7 +10,19 @@ exports.createFlatRequest = async (req, res) => {
 
     const { flatId, ownershipType, remark, contactNumber, memberCount, aadhaarNumber } = req.body;
 
-    console.log('Flat request data:', { flatId, ownershipType, remark, userId: req.user.id });
+    if (!flatId || !ownershipType) {
+      return res.status(400).json({
+        success: false,
+        message: "Flat and ownership type required",
+      });
+    }
+
+    if (!["OWNER", "TENANT"].includes(ownershipType)) {
+      return res.status(400).json({
+        success: false,
+        message: "ownershipType must be OWNER or TENANT",
+      });
+    }
 
     const exists = await FlatRequest.findOne({
       user: req.user.id,
@@ -22,13 +34,6 @@ exports.createFlatRequest = async (req, res) => {
       return res.status(400).json({
         success: false,
         message: "You already have a pending request for this flat",
-      });
-    }
-
-    if (!flatId || !ownershipType) {
-      return res.status(400).json({
-        success: false,
-        message: "Flat and ownership type required",
       });
     }
 
@@ -49,8 +54,6 @@ exports.createFlatRequest = async (req, res) => {
       memberCount,
       aadhaarNumber
     });
-
-    console.log('Created request:', request);
 
     return res.status(201).json({
       success: true,
@@ -94,8 +97,6 @@ exports.getAllFlatRequests = async (req, res) => {
         }
       }
     }
-
-    console.log(requests);
 
     return res.status(200).json({
       success: true,
@@ -301,7 +302,7 @@ exports.adminDecision = async (req, res) => {
         if (flat.currentResident) {
           await User.findByIdAndUpdate(flat.currentResident, {
             flat: null,
-            status: "INACTIVE"
+            status: "PENDING"
           });
         }
 

@@ -2,11 +2,29 @@ const User = require("../models/User");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
+// never send the password hash back to the client
+const safeUser = (u) => {
+  const obj = u.toObject ? u.toObject() : { ...u };
+  delete obj.password;
+  return obj;
+};
+
 /* =========================
    ONE TIME ADMIN SETUP
 ========================= */
 exports.setupAdmin = async (req, res) => {
   try {
+    // If ADMIN_SETUP_KEY is configured, it must be supplied in the x-setup-key header
+    if (
+      process.env.ADMIN_SETUP_KEY &&
+      req.header("x-setup-key") !== process.env.ADMIN_SETUP_KEY
+    ) {
+      return res.status(403).json({
+        success: false,
+        message: "Invalid setup key",
+      });
+    }
+
     const adminExists = await User.findOne({ role: "ADMIN" });
     if (adminExists) {
       return res.status(400).json({
@@ -36,7 +54,7 @@ exports.setupAdmin = async (req, res) => {
     return res.status(201).json({
       success: true,
       message: "Admin created successfully",
-      data: admin,
+      data: safeUser(admin),
     });
   } catch (error) {
     return res.status(500).json({
@@ -85,7 +103,7 @@ exports.registerResident = async (req, res) => {
     return res.status(201).json({
       success: true,
       message: "Registered successfully. Waiting for admin approval.",
-      data: user,
+      data: safeUser(user),
     });
   } catch (error) {
     return res.status(500).json({
@@ -130,7 +148,7 @@ exports.createSecurity = async (req, res) => {
     return res.status(201).json({
       success: true,
       message: "Security created successfully",
-      data: security,
+      data: safeUser(security),
     });
   } catch (error) {
     return res.status(500).json({
@@ -144,7 +162,6 @@ exports.createSecurity = async (req, res) => {
    USER LOGIN (ALL ROLES)
 ========================= */
 exports.login = async (req, res) => {
-  console.log(req.body);
   try {
     const { email, password } = req.body;
 
@@ -168,6 +185,13 @@ exports.login = async (req, res) => {
       return res.status(401).json({
         success: false,
         message: "Invalid credentials",
+      });
+    }
+
+    if (user.isActive === false) {
+      return res.status(403).json({
+        success: false,
+        message: "Account is deactivated. Contact admin.",
       });
     }
 
@@ -215,15 +239,28 @@ exports.login = async (req, res) => {
 };
 
 exports.toggleUserStatus = async (req, res) => {
-  const user = await User.findById(req.user.id);
+  try {
+    const user = await User.findById(req.params.id);
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" });
+    }
+    if (user._id.toString() === req.user.id) {
+      return res.status(400).json({
+        success: false,
+        message: "You cannot deactivate your own account",
+      });
+    }
 
-  user.isActive = !user.isActive;
-  await user.save();
+    user.isActive = !user.isActive;
+    await user.save();
 
-  res.json({
-    success: true,
-    message: `Account ${user.isActive ? "activated" : "deactivated"}`,
-  });
+    res.json({
+      success: true,
+      message: `Account ${user.isActive ? "activated" : "deactivated"}`,
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: "Failed to toggle status" });
+  }
 };
 
 // Get all residents
@@ -431,28 +468,31 @@ exports.updateResident = async (req, res) => {
 exports.deleteUser = async (req, res) => {
   try {
     const { id } = req.params;
-    console.log("Delete user request for ID:", id);
     
     const mongoose = require('mongoose');
     if (!mongoose.Types.ObjectId.isValid(id)) {
-      console.log("Invalid ObjectId format:", id);
       return res.status(400).json({
         success: false,
         message: "Invalid user ID format",
       });
     }
 
+    if (id === req.user.id) {
+      return res.status(400).json({
+        success: false,
+        message: "You cannot delete your own account",
+      });
+    }
+
     const user = await User.findByIdAndDelete(id);
 
     if (!user) {
-      console.log("User not found with ID:", id);
       return res.status(404).json({
         success: false,
         message: "User not found",
       });
     }
 
-    console.log("User deleted successfully:", user.name);
     return res.status(200).json({
       success: true,
       message: "User deleted successfully",

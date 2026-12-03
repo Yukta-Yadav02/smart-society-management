@@ -2,6 +2,15 @@ const Flat = require("../models/Flat");
 
 const Wing = require("../models/Wing");
 const User = require("../models/User"); // [OWNERSHIP FLOW] - Need User model for ownership assignment
+const bcrypt = require("bcrypt");
+const crypto = require("crypto");
+
+const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// System/placeholder owners never log in, so give them a random hashed password
+// (previously a plain-text 'password123' was stored, which is unsafe)
+const randomHashedPassword = () =>
+    bcrypt.hash(crypto.randomBytes(24).toString("hex"), 10);
 
 // Admin create flat
 
@@ -32,7 +41,7 @@ exports.createFlat = async (req, res) => {
 
         if (ownerName && ownerName.trim()) {
             let ownerUser = await User.findOne({
-                name: { $regex: `^${ownerName.trim()}$`, $options: 'i' },
+                name: { $regex: `^${escapeRegex(ownerName.trim())}$`, $options: 'i' },
                 role: "ADMIN"
             });
             
@@ -40,7 +49,7 @@ exports.createFlat = async (req, res) => {
                 ownerUser = await User.create({
                     name: ownerName.trim(),
                     email: `${ownerName.trim().toLowerCase().replace(/\s+/g, '')}@society.com`,
-                    password: 'password123',
+                    password: await randomHashedPassword(),
                     role: 'ADMIN',
                     status: 'ACTIVE'
                 });
@@ -84,7 +93,6 @@ exports.createFlat = async (req, res) => {
 //get flats by block 
 
 exports.getFlatsByBlock = async (req, res) => {
-    console.log(req.params)
 
     try {
         const { wingId } = req.params;
@@ -311,7 +319,7 @@ exports.initializeOwnership = async (req, res) => {
             if (targetName) {
                 // Check if this owner already exists
                 let targetUser = await User.findOne({
-                    name: { $regex: targetName, $options: 'i' }
+                    name: { $regex: `^${escapeRegex(targetName)}$`, $options: 'i' }
                 });
 
                 // Agar nahi hai, toh Admin role ke saath create karo (System Default)
@@ -319,7 +327,7 @@ exports.initializeOwnership = async (req, res) => {
                     targetUser = await User.create({
                         name: targetName,
                         email: `${targetName.toLowerCase()}@society.com`,
-                        password: "password123", // Dummy password
+                        password: await randomHashedPassword(), // random, never used for login
                         role: "ADMIN",
                         status: "ACTIVE"
                     });
@@ -391,6 +399,13 @@ exports.deleteFlat = async (req, res) => {
             });
         }
 
+        if (flat.isOccupied) {
+            return res.status(400).json({
+                success: false,
+                message: "Vacate the flat before deleting it"
+            });
+        }
+
         await Flat.findByIdAndDelete(flatId);
 
         return res.status(200).json({
@@ -422,7 +437,7 @@ exports.getOwners = async (req, res) => {
                 await User.create({
                     name: ownerData.name,
                     email: ownerData.email,
-                    password: 'password123',
+                    password: await randomHashedPassword(),
                     role: 'ADMIN',
                     status: 'ACTIVE'
                 });

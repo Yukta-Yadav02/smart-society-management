@@ -3,15 +3,10 @@ const User = require("../models/User");
 const Flat = require("../models/Flat");
 
 exports.createNotice = async (req, res) => {
-  console.log("=== CREATE NOTICE DEBUG ===");
-  console.log("Request body:", req.body);
-  console.log("User:", req.user);
-  
   try {
     const { title, message, flat } = req.body;
 
     if (!title || !message) {
-      console.log("Validation failed - missing title or message");
       return res.status(400).json({
         success: false,
         message: "Title and message required",
@@ -28,16 +23,12 @@ exports.createNotice = async (req, res) => {
       }
     }
 
-    console.log("Creating notice with data:", { title, message, flat, createdBy: req.user.id });
-    
     const notice = await Notice.create({
       title,
       message,
       flat: flat || null,
       createdBy: req.user.id,
     });
-
-    console.log("Notice created successfully:", notice);
 
     res.status(201).json({
       success: true,
@@ -93,7 +84,7 @@ exports.respondToNotice = async (req, res) => {
     });
   }
 
-  if (notice.flat.toString() !== user.flat.toString()) {
+  if (!user.flat || notice.flat.toString() !== user.flat.toString()) {
     return res.status(403).json({
       success: false,
       message: "Unauthorized",

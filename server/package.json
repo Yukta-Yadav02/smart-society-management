@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "dev": "nodemon index.js"
+    "dev": "nodemon index.js",
+    "init-db": "node scripts/initDb.js",
+    "seed-wings": "node scripts/seedWings.js"
   },
   "keywords": [],
   "author": "",
@@ -27,5 +29,8 @@
   },
   "devDependencies": {
     "nodemon": "^3.1.11"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
